@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Divisor de contas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="talao">
+    <h1>Divisor de contas</h1>
+    <p class="intro">Quanto paga cada pessoa? Preenche os campos e vê o resultado.</p>
+
+    <!-- 1. Valor total da conta -->
+    <label for="total">Total da conta (€)</label>
+    <input id="total" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0,00">
+
+    <!-- 2. Número de pessoas, com botões - e + -->
+    <label for="pessoas">Número de pessoas</label>
+    <div class="contador">
+      <button type="button" id="menos" aria-label="Menos uma pessoa">−</button>
+      <input id="pessoas" type="number" min="1" step="1" value="2">
+      <button type="button" id="mais" aria-label="Mais uma pessoa">+</button>
+    </div>
+
+    <!-- 3. Gorjeta -->
+    <fieldset>
+      <legend>Gorjeta</legend>
+      <div class="gorjetas">
+        <button type="button" data-gorjeta="0" aria-pressed="true">0%</button>
+        <button type="button" data-gorjeta="5" aria-pressed="false">5%</button>
+        <button type="button" data-gorjeta="10" aria-pressed="false">10%</button>
+        <button type="button" data-gorjeta="15" aria-pressed="false">15%</button>
+      </div>
+    </fieldset>
+
+    <!-- Resultado -->
+    <section class="resultado" aria-live="polite">
+      <p class="rotulo">Cada pessoa paga</p>
+      <p class="valor" id="porPessoa">0,00 €</p>
+      <p class="detalhe">Total com gorjeta: <span id="totalFinal">0,00 €</span></p>
+      <p class="aviso" id="aviso"></p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

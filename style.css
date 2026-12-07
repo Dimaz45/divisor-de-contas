@@ -1,0 +1,111 @@
+/* Cores guardadas em variáveis: para mudar o aspeto, altera só aqui */
+:root {
+  --fundo: #dfe7ec;
+  --papel: #ffffff;
+  --tinta: #14213d;
+  --suave: #5b6679;
+  --destaque: #f2b705;
+  --linha: #c9d2da;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem 1rem;
+  background: var(--fundo);
+  color: var(--tinta);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* O cartão tem o aspeto de um talão de restaurante */
+.talao {
+  width: 100%;
+  max-width: 24rem;
+  padding: 1.75rem 1.5rem 2rem;
+  background: var(--papel);
+  border-top: 6px solid var(--destaque);
+  border-radius: 4px;
+  box-shadow: 0 8px 24px rgba(20, 33, 61, 0.12);
+}
+
+h1 { margin: 0 0 0.25rem; font-size: 1.6rem; }
+.intro { margin: 0 0 1.5rem; color: var(--suave); }
+
+label, legend {
+  display: block;
+  margin: 1.1rem 0 0.4rem;
+  font-weight: 600;
+}
+
+fieldset { border: 0; padding: 0; margin: 0; }
+
+input {
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  font: inherit;
+  font-size: 1.1rem;
+  color: var(--tinta);
+  border: 2px solid var(--linha);
+  border-radius: 6px;
+  background: #fff;
+}
+
+button {
+  font: inherit;
+  color: var(--tinta);
+  background: #fff;
+  border: 2px solid var(--linha);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover { border-color: var(--tinta); }
+
+/* Foco visível para quem usa o teclado */
+input:focus-visible, button:focus-visible {
+  outline: 3px solid var(--destaque);
+  outline-offset: 2px;
+}
+
+.contador { display: flex; gap: 0.5rem; }
+.contador input { text-align: center; }
+.contador button { width: 3.2rem; font-size: 1.4rem; }
+
+.gorjetas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; }
+.gorjetas button { padding: 0.65rem 0; font-weight: 600; }
+
+/* Botão de gorjeta escolhido */
+.gorjetas button[aria-pressed="true"] {
+  background: var(--tinta);
+  border-color: var(--tinta);
+  color: #fff;
+}
+
+/* Zona do resultado, separada por uma linha tracejada, como um talão */
+.resultado {
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 2px dashed var(--linha);
+  text-align: center;
+}
+
+.rotulo { margin: 0; color: var(--suave); }
+
+.valor {
+  margin: 0.25rem 0 0.5rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.detalhe { margin: 0; color: var(--suave); }
+.aviso { min-height: 1.2em; margin: 0.6rem 0 0; font-size: 0.9rem; color: #a12a2a; }
+
+@media (prefers-reduced-motion: no-preference) {
+  button { transition: background 0.15s, border-color 0.15s; }
+}
